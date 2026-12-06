@@ -4,8 +4,8 @@ using System.Linq;
 using System.Threading.Tasks;
 using System.Windows.Forms;
 
-namespace IAVANCE_FELIXLORENZOARAYAMARIN
-{
+namespace CafeteriaElEspumoso.Entidades
+
     internal static class Program
     {
         /// <summary>

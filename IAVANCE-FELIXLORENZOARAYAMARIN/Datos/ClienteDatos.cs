@@ -1,14 +1,9 @@
-﻿using CafeteriaElEspumoso.Datos;
-using CafeteriaElEspumoso.Entidades;
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Data.SqlClient;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+using CafeteriaElEspumoso.Entidades;
 
-
-namespace IAVANCE_FELIXLORENZOARAYAMARIN.Datos
+namespace CafeteriaElEspumoso.Datos
 {
     public class ClienteDatos
     {
@@ -32,6 +27,41 @@ namespace IAVANCE_FELIXLORENZOARAYAMARIN.Datos
                 conexion.Open();
                 comando.ExecuteNonQuery();
             }
+        }
+
+        public List<Cliente> ObtenerTodos()
+        {
+            List<Cliente> clientes = new List<Cliente>();
+
+            const string consulta =
+                @"SELECT ClienteID, Cedula, Nombre, Apellidos, Telefono, Correo,
+                         PorcentajeDescuento, FechaRegistro
+                  FROM dbo.Clientes
+                  ORDER BY Nombre";
+
+            using (SqlConnection conexion = ConexionBD.ObtenerConexion())
+            using (SqlCommand comando = new SqlCommand(consulta, conexion))
+            {
+                conexion.Open();
+                using (SqlDataReader lector = comando.ExecuteReader())
+                {
+                    while (lector.Read())
+                    {
+                        Cliente cliente = new Cliente();
+                        cliente.ClienteID = (int)lector["ClienteID"];
+                        cliente.Cedula = lector["Cedula"].ToString();
+                        cliente.Nombre = lector["Nombre"].ToString();
+                        cliente.Apellidos = lector["Apellidos"].ToString();
+                        cliente.Telefono = lector["Telefono"].ToString();
+                        cliente.Correo = lector["Correo"].ToString();
+                        cliente.PorcentajeDescuento = (decimal)lector["PorcentajeDescuento"];
+                        cliente.FechaRegistro = (DateTime)lector["FechaRegistro"];
+                        clientes.Add(cliente);
+                    }
+                }
+            }
+
+            return clientes;
         }
     }
 }

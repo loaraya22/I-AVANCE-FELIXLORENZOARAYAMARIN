@@ -35,7 +35,6 @@
             this.pictureBox1 = new System.Windows.Forms.PictureBox();
             this.lblgeneral = new System.Windows.Forms.Label();
             this.lblseguridad = new System.Windows.Forms.Label();
-            this.button1 = new System.Windows.Forms.Button();
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox1)).BeginInit();
             this.SuspendLayout();
             // 
@@ -71,6 +70,7 @@
             this.lblclientes.Size = new System.Drawing.Size(139, 29);
             this.lblclientes.TabIndex = 2;
             this.lblclientes.Text = "CLIENTES";
+            this.lblclientes.Click += new System.EventHandler(this.lblclientes_Click);
             // 
             // lblventas
             // 
@@ -114,16 +114,6 @@
             this.lblseguridad.TabIndex = 6;
             this.lblseguridad.Text = "SEGURIDAD";
             // 
-            // button1
-            // 
-            this.button1.Location = new System.Drawing.Point(329, 278);
-            this.button1.Name = "button1";
-            this.button1.Size = new System.Drawing.Size(60, 30);
-            this.button1.TabIndex = 7;
-            this.button1.Text = "button1";
-            this.button1.UseVisualStyleBackColor = true;
-            this.button1.Click += new System.EventHandler(this.button1_Click);
-            // 
             // Form1
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 16F);
@@ -131,7 +121,6 @@
             this.BackColor = System.Drawing.Color.SeaShell;
             this.BackgroundImage = global::IAVANCE_FELIXLORENZOARAYAMARIN.Properties.Resources.cafetal;
             this.ClientSize = new System.Drawing.Size(1189, 604);
-            this.Controls.Add(this.button1);
             this.Controls.Add(this.lblseguridad);
             this.Controls.Add(this.lblgeneral);
             this.Controls.Add(this.pictureBox1);
@@ -141,6 +130,7 @@
             this.Controls.Add(this.lbltitulo);
             this.Name = "Form1";
             this.Text = "Form1";
+            this.Load += new System.EventHandler(this.Form1_Load);
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox1)).EndInit();
             this.ResumeLayout(false);
             this.PerformLayout();
@@ -156,7 +146,6 @@
         private System.Windows.Forms.PictureBox pictureBox1;
         private System.Windows.Forms.Label lblgeneral;
         private System.Windows.Forms.Label lblseguridad;
-        private System.Windows.Forms.Button button1;
     }
 }
 
