@@ -7,6 +7,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
+using CafeteriaElEspumoso.Datos;
 
 namespace IAVANCE_FELIXLORENZOARAYAMARIN
 {
@@ -15,6 +16,7 @@ namespace IAVANCE_FELIXLORENZOARAYAMARIN
         public Form1()
         {
             InitializeComponent();
+
         }
 
         private void label1_Click(object sender, EventArgs e)
