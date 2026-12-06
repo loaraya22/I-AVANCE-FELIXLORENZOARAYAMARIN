@@ -88,7 +88,7 @@
             this.txtCorreo.Location = new System.Drawing.Point(187, 184);
             this.txtCorreo.Name = "txtCorreo";
             this.txtCorreo.Size = new System.Drawing.Size(198, 30);
-            this.txtCorreo.TabIndex = 10;
+            this.txtCorreo.TabIndex = 4;
             // 
             // lblNombre
             // 
@@ -106,7 +106,7 @@
             this.txtNombre.Location = new System.Drawing.Point(187, 64);
             this.txtNombre.Name = "txtNombre";
             this.txtNombre.Size = new System.Drawing.Size(198, 30);
-            this.txtNombre.TabIndex = 12;
+            this.txtNombre.TabIndex = 1;
             // 
             // lblApellidos
             // 
@@ -124,7 +124,7 @@
             this.txtApellidos.Location = new System.Drawing.Point(187, 103);
             this.txtApellidos.Name = "txtApellidos";
             this.txtApellidos.Size = new System.Drawing.Size(198, 30);
-            this.txtApellidos.TabIndex = 14;
+            this.txtApellidos.TabIndex = 2;
             // 
             // lblTelefono
             // 
@@ -142,14 +142,14 @@
             this.txtTelefono.Location = new System.Drawing.Point(187, 142);
             this.txtTelefono.Name = "txtTelefono";
             this.txtTelefono.Size = new System.Drawing.Size(198, 30);
-            this.txtTelefono.TabIndex = 16;
+            this.txtTelefono.TabIndex = 3;
             // 
             // nudDescuento
             // 
             this.nudDescuento.Location = new System.Drawing.Point(34, 228);
             this.nudDescuento.Name = "nudDescuento";
             this.nudDescuento.Size = new System.Drawing.Size(120, 22);
-            this.nudDescuento.TabIndex = 18;
+            this.nudDescuento.TabIndex = 5;
             // 
             // lblBuscar
             // 
@@ -167,7 +167,7 @@
             this.txtBuscar.Location = new System.Drawing.Point(187, 270);
             this.txtBuscar.Name = "txtBuscar";
             this.txtBuscar.Size = new System.Drawing.Size(198, 30);
-            this.txtBuscar.TabIndex = 19;
+            this.txtBuscar.TabIndex = 6;
             // 
             // dgvClientes
             // 
