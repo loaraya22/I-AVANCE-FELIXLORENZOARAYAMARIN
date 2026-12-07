@@ -19,6 +19,22 @@
             return Estado && cantidad > 0 && Stock >= cantidad;
         }
 
+        public decimal ValorInventario
+        {
+            get { return Precio * Stock; }
+        }
+
+        public string EstadoStock
+        {
+            get
+            {
+                if (!Estado) return "Inactivo";
+                if (Stock == 0) return "Agotado";
+                if (Stock <= 10) return "Stock bajo";
+                return "Disponible";
+            }
+        }
+
         public override string ToString()
         {
             return Codigo + " - " + Nombre;

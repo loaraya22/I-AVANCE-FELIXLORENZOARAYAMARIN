@@ -48,7 +48,6 @@
             this.lbltitulo.TabIndex = 0;
             this.lbltitulo.Text = "CAFETERIA EL ESPUMOSO";
             this.lbltitulo.TextAlign = System.Drawing.ContentAlignment.BottomCenter;
-            this.lbltitulo.Click += new System.EventHandler(this.label1_Click);
             // 
             // lblinventarios
             // 
@@ -59,7 +58,6 @@
             this.lblinventarios.Size = new System.Drawing.Size(186, 29);
             this.lblinventarios.TabIndex = 1;
             this.lblinventarios.Text = "INVENTARIOS";
-            this.lblinventarios.Click += new System.EventHandler(this.label1_Click_1);
             // 
             // lblclientes
             // 

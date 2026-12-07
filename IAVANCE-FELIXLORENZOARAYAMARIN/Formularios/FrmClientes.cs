@@ -15,6 +15,7 @@ namespace IAVANCE_FELIXLORENZOARAYAMARIN.Formularios
 {
     public partial class FrmClientes : Form
     {
+        private int clienteSeleccionadoID = 0;
         public FrmClientes()
         {
             InitializeComponent();
@@ -118,12 +119,85 @@ namespace IAVANCE_FELIXLORENZOARAYAMARIN.Formularios
             txtCorreo.Clear();
             nudDescuento.Value = 0;
             errorProvider.Clear();
+            clienteSeleccionadoID = 0;
             txtCedula.Focus();
         }
 
         private void btnLimpiar_Click(object sender, EventArgs e)
         {
             LimpiarCampos();
+        }
+
+        private void btnBuscar_Click(object sender, EventArgs e)
+        {
+            string texto = txtBuscar.Text.Trim();
+
+            if (texto == string.Empty)
+            {
+                CargarClientes();
+                return;
+            }
+
+            try
+            {
+                List<Cliente> resultados = new ClienteDatos().Buscar(texto);
+                dgvClientes.DataSource = resultados;
+
+                if (resultados.Count == 0)
+                {
+                    MessageBox.Show("No se encontraron clientes con ese criterio.", "Búsqueda",
+                        MessageBoxButtons.OK, MessageBoxIcon.Information);
+                }
+            }
+            catch (SqlException)
+            {
+                MessageBox.Show("Ocurrió un error con la base de datos.", "Error",
+                    MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
+        }
+
+        private void btnModificar_Click(object sender, EventArgs e)
+        {
+            if (clienteSeleccionadoID == 0)
+            {
+                MessageBox.Show("Seleccione un cliente de la tabla.", "Aviso",
+                    MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return;
+            }
+
+            if (!ValidarCampos())
+            {
+                MessageBox.Show("Revise los campos marcados.", "Validación",
+                    MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return;
+            }
+
+            try
+            {
+                Cliente cliente = CrearClienteDesdeCampos();
+                cliente.ClienteID = clienteSeleccionadoID;
+
+                new ClienteDatos().Actualizar(cliente);
+                MessageBox.Show("Cliente modificado correctamente.", "Éxito",
+                    MessageBoxButtons.OK, MessageBoxIcon.Information);
+                LimpiarCampos();
+                CargarClientes();
+            }
+            catch (SqlException ex) when (ex.Number == 2627)
+            {
+                errorProvider.SetError(txtCedula, "Ya existe otro cliente con esta cédula.");
+                MessageBox.Show("Ya existe otro cliente con esa cédula.", "Registro duplicado",
+                    MessageBoxButtons.OK, MessageBoxIcon.Warning);
+            }
+            catch (SqlException)
+            {
+                MessageBox.Show("Ocurrió un error con la base de datos.", "Error",
+                    MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
+            catch (InvalidOperationException ex)
+            {
+                MessageBox.Show(ex.Message, "Aviso", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+            }
         }
     }
 }
