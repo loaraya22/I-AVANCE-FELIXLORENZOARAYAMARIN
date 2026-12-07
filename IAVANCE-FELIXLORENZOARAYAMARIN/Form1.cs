@@ -46,5 +46,11 @@ namespace IAVANCE_FELIXLORENZOARAYAMARIN
             FrmClientes formulario = new FrmClientes();
             formulario.ShowDialog();
         }
+
+        private void lblInventarios_Click(object sender, EventArgs e)
+        {
+            FrmInventario formulario = new FrmInventario();
+            formulario.ShowDialog();
+        }
     }
 }

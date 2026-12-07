@@ -29,7 +29,7 @@
         private void InitializeComponent()
         {
             this.lbltitulo = new System.Windows.Forms.Label();
-            this.lblinventarios = new System.Windows.Forms.Label();
+            this.lblInventarios = new System.Windows.Forms.Label();
             this.lblclientes = new System.Windows.Forms.Label();
             this.lblventas = new System.Windows.Forms.Label();
             this.pictureBox1 = new System.Windows.Forms.PictureBox();
@@ -49,15 +49,16 @@
             this.lbltitulo.Text = "CAFETERIA EL ESPUMOSO";
             this.lbltitulo.TextAlign = System.Drawing.ContentAlignment.BottomCenter;
             // 
-            // lblinventarios
+            // lblInventarios
             // 
-            this.lblinventarios.AutoSize = true;
-            this.lblinventarios.Font = new System.Drawing.Font("Microsoft Sans Serif", 13.8F, ((System.Drawing.FontStyle)((System.Drawing.FontStyle.Bold | System.Drawing.FontStyle.Italic))), System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.lblinventarios.Location = new System.Drawing.Point(66, 210);
-            this.lblinventarios.Name = "lblinventarios";
-            this.lblinventarios.Size = new System.Drawing.Size(186, 29);
-            this.lblinventarios.TabIndex = 1;
-            this.lblinventarios.Text = "INVENTARIOS";
+            this.lblInventarios.AutoSize = true;
+            this.lblInventarios.Font = new System.Drawing.Font("Microsoft Sans Serif", 13.8F, ((System.Drawing.FontStyle)((System.Drawing.FontStyle.Bold | System.Drawing.FontStyle.Italic))), System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lblInventarios.Location = new System.Drawing.Point(66, 210);
+            this.lblInventarios.Name = "lblInventarios";
+            this.lblInventarios.Size = new System.Drawing.Size(186, 29);
+            this.lblInventarios.TabIndex = 1;
+            this.lblInventarios.Text = "INVENTARIOS";
+            this.lblInventarios.Click += new System.EventHandler(this.lblInventarios_Click);
             // 
             // lblclientes
             // 
@@ -124,7 +125,7 @@
             this.Controls.Add(this.pictureBox1);
             this.Controls.Add(this.lblventas);
             this.Controls.Add(this.lblclientes);
-            this.Controls.Add(this.lblinventarios);
+            this.Controls.Add(this.lblInventarios);
             this.Controls.Add(this.lbltitulo);
             this.Name = "Form1";
             this.Text = "Form1";
@@ -138,7 +139,7 @@
         #endregion
 
         private System.Windows.Forms.Label lbltitulo;
-        private System.Windows.Forms.Label lblinventarios;
+        private System.Windows.Forms.Label lblInventarios;
         private System.Windows.Forms.Label lblclientes;
         private System.Windows.Forms.Label lblventas;
         private System.Windows.Forms.PictureBox pictureBox1;
