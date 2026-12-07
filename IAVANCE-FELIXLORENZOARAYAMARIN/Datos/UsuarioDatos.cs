@@ -1,13 +1,13 @@
 ﻿using System;
+using System.Collections.Generic;
 using System.Data.SqlClient;
-using System.Security.Cryptography;
-using System.Text;
 using CafeteriaElEspumoso.Entidades;
 
 namespace CafeteriaElEspumoso.Datos
 {
     /// <summary>
     /// Acceso a datos de la tabla Usuarios (login y consulta de usuarios).
+    /// El hash de la contraseña lo calcula la clase Seguridad antes de llamar a estos métodos.
     /// </summary>
     public class UsuarioDatos
     {
@@ -15,10 +15,10 @@ namespace CafeteriaElEspumoso.Datos
             "UsuarioID, Cedula, Nombre, Apellidos, Telefono, Correo, NombreUsuario, Clave, Rol, Estado";
 
         /// <summary>
-        /// Devuelve el usuario si el nombre de usuario y la contraseña son correctos
-        /// y el usuario está activo; si no, devuelve null.
+        /// Usado por FrmLogin. Recibe la contraseña YA convertida a hash.
+        /// Devuelve el usuario si coinciden usuario y hash y está activo; si no, null.
         /// </summary>
-        public Usuario ValidarCredenciales(string nombreUsuario, string clave)
+        public Usuario Autenticar(string nombreUsuario, string claveHash)
         {
             string sql = "SELECT " + ColumnasSelect + " FROM dbo.Usuarios " +
                          "WHERE NombreUsuario = @NombreUsuario AND Clave = @Clave AND Estado = 1";
@@ -27,7 +27,7 @@ namespace CafeteriaElEspumoso.Datos
             using (SqlCommand comando = new SqlCommand(sql, conexion))
             {
                 comando.Parameters.AddWithValue("@NombreUsuario", (nombreUsuario ?? string.Empty).Trim());
-                comando.Parameters.AddWithValue("@Clave", CalcularHash(clave));
+                comando.Parameters.AddWithValue("@Clave", claveHash ?? string.Empty);
                 conexion.Open();
 
                 using (SqlDataReader lector = comando.ExecuteReader())
@@ -35,6 +35,30 @@ namespace CafeteriaElEspumoso.Datos
                     return lector.Read() ? MapearUsuario(lector) : null;
                 }
             }
+        }
+
+        /// <summary>
+        /// Usado por FrmVentas. Devuelve los usuarios activos ordenados por nombre.
+        /// </summary>
+        public List<Usuario> ObtenerActivos()
+        {
+            string sql = "SELECT " + ColumnasSelect + " FROM dbo.Usuarios " +
+                         "WHERE Estado = 1 ORDER BY Nombre, Apellidos";
+            List<Usuario> usuarios = new List<Usuario>();
+
+            using (SqlConnection conexion = ConexionBD.ObtenerConexion())
+            using (SqlCommand comando = new SqlCommand(sql, conexion))
+            {
+                conexion.Open();
+                using (SqlDataReader lector = comando.ExecuteReader())
+                {
+                    while (lector.Read())
+                    {
+                        usuarios.Add(MapearUsuario(lector));
+                    }
+                }
+            }
+            return usuarios;
         }
 
         /// <summary>Busca un usuario por su nombre de usuario; devuelve null si no existe.</summary>
@@ -52,24 +76,6 @@ namespace CafeteriaElEspumoso.Datos
                 {
                     return lector.Read() ? MapearUsuario(lector) : null;
                 }
-            }
-        }
-
-        /// <summary>
-        /// Calcula el hash SHA-256 en hexadecimal mayúscula, con el mismo formato
-        /// que usa el script SQL para las contraseñas de prueba.
-        /// </summary>
-        public static string CalcularHash(string texto)
-        {
-            using (SHA256 sha256 = SHA256.Create())
-            {
-                byte[] bytes = sha256.ComputeHash(Encoding.UTF8.GetBytes(texto ?? string.Empty));
-                StringBuilder resultado = new StringBuilder(bytes.Length * 2);
-                foreach (byte valor in bytes)
-                {
-                    resultado.Append(valor.ToString("X2"));
-                }
-                return resultado.ToString();
             }
         }
 

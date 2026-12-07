@@ -49,6 +49,7 @@
   <ItemGroup>
     <Compile Include="Datos\ClienteDatos.cs" />
     <Compile Include="Datos\ProductoDatos.cs" />
+    <Compile Include="Datos\UsuarioDatos.cs" />
     <Compile Include="Datos\VentaDatos.cs" />
     <Compile Include="Entidades\Cliente.cs" />
     <Compile Include="Datos\ConexionBD.cs" />
@@ -61,7 +62,7 @@
     </Compile>
     <Compile Include="Entidades\Persona.cs" />
     <Compile Include="Entidades\Producto.cs" />
-    <Compile Include="Entidades\Program.cs" />
+    <Compile Include="Program.cs" />
     <Compile Include="Formularios\FrmClientes.cs">
       <SubType>Form</SubType>
     </Compile>

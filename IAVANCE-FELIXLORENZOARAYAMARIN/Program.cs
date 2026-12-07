@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
 using System.Windows.Forms;
+using IAVANCE_FELIXLORENZOARAYAMARIN.Formularios;
 
 namespace IAVANCE_FELIXLORENZOARAYAMARIN
 { 
@@ -17,6 +18,13 @@ namespace IAVANCE_FELIXLORENZOARAYAMARIN
         {
             Application.EnableVisualStyles();
             Application.SetCompatibleTextRenderingDefault(false);
+            using (FrmLogin formularioLogin = new FrmLogin())
+            {
+                if (formularioLogin.ShowDialog() != DialogResult.OK)
+                {
+                    return;
+                }
+            }
             Application.Run(new Form1());
         }
     }
