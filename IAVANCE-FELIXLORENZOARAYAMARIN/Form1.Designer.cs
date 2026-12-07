@@ -28,7 +28,6 @@
         /// </summary>
         private void InitializeComponent()
         {
-            this.lbltitulo = new System.Windows.Forms.Label();
             this.lblInventarios = new System.Windows.Forms.Label();
             this.lblclientes = new System.Windows.Forms.Label();
             this.lblVentas = new System.Windows.Forms.Label();
@@ -37,17 +36,6 @@
             this.lblseguridad = new System.Windows.Forms.Label();
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox1)).BeginInit();
             this.SuspendLayout();
-            // 
-            // lbltitulo
-            // 
-            this.lbltitulo.AutoSize = true;
-            this.lbltitulo.Font = new System.Drawing.Font("Microsoft Sans Serif", 16.2F, ((System.Drawing.FontStyle)((System.Drawing.FontStyle.Bold | System.Drawing.FontStyle.Italic))), System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.lbltitulo.Location = new System.Drawing.Point(24, 20);
-            this.lbltitulo.Name = "lbltitulo";
-            this.lbltitulo.Size = new System.Drawing.Size(404, 32);
-            this.lbltitulo.TabIndex = 0;
-            this.lbltitulo.Text = "CAFETERIA EL ESPUMOSO";
-            this.lbltitulo.TextAlign = System.Drawing.ContentAlignment.BottomCenter;
             // 
             // lblInventarios
             // 
@@ -58,7 +46,7 @@
             this.lblInventarios.Size = new System.Drawing.Size(186, 29);
             this.lblInventarios.TabIndex = 1;
             this.lblInventarios.Text = "INVENTARIOS";
-            this.lblInventarios.Click += new System.EventHandler(this.lblInventarios_Click);
+            this.lblInventarios.Click += new System.EventHandler(this.lblinventarios_Click);
             // 
             // lblclientes
             // 
@@ -80,16 +68,16 @@
             this.lblVentas.Size = new System.Drawing.Size(115, 29);
             this.lblVentas.TabIndex = 3;
             this.lblVentas.Text = "VENTAS";
-            this.lblVentas.Click += new System.EventHandler(this.lblVentas_Click);
+            this.lblVentas.Click += new System.EventHandler(this.lblventas_Click);
             // 
             // pictureBox1
             // 
             this.pictureBox1.BackColor = System.Drawing.Color.YellowGreen;
             this.pictureBox1.BackgroundImage = global::IAVANCE_FELIXLORENZOARAYAMARIN.Properties.Resources.LOGO_REDONDO;
             this.pictureBox1.Image = global::IAVANCE_FELIXLORENZOARAYAMARIN.Properties.Resources.LOGO_REDONDO;
-            this.pictureBox1.Location = new System.Drawing.Point(688, 12);
+            this.pictureBox1.Location = new System.Drawing.Point(537, -5);
             this.pictureBox1.Name = "pictureBox1";
-            this.pictureBox1.Size = new System.Drawing.Size(503, 237);
+            this.pictureBox1.Size = new System.Drawing.Size(656, 717);
             this.pictureBox1.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
             this.pictureBox1.TabIndex = 4;
             this.pictureBox1.TabStop = false;
@@ -127,7 +115,6 @@
             this.Controls.Add(this.lblVentas);
             this.Controls.Add(this.lblclientes);
             this.Controls.Add(this.lblInventarios);
-            this.Controls.Add(this.lbltitulo);
             this.Name = "Form1";
             this.Text = "Form1";
             this.Load += new System.EventHandler(this.Form1_Load);
@@ -138,8 +125,6 @@
         }
 
         #endregion
-
-        private System.Windows.Forms.Label lbltitulo;
         private System.Windows.Forms.Label lblInventarios;
         private System.Windows.Forms.Label lblclientes;
         private System.Windows.Forms.Label lblVentas;

@@ -74,6 +74,7 @@
             this.txtClave.Name = "txtClave";
             this.txtClave.Size = new System.Drawing.Size(218, 30);
             this.txtClave.TabIndex = 2;
+            this.txtClave.UseSystemPasswordChar = true;
             // 
             // btnIngresar
             // 

@@ -1,5 +1,6 @@
 ﻿using CafeteriaElEspumoso.Datos;
 using CafeteriaElEspumoso.Entidades;
+using CafeteriaElEspumoso.Utilidades;
 using IAVANCE_FELIXLORENZOARAYAMARIN.Formularios;
 using System;
 using System.Collections.Generic;
@@ -18,45 +19,73 @@ namespace IAVANCE_FELIXLORENZOARAYAMARIN
         public Form1()
         {
             InitializeComponent();
-
+            ConfigurarMenu();
         }
 
-
-        private void button1_Click(object sender, EventArgs e)
+        // Conecta los eventos y deja los labels con aspecto de botón
+        private void ConfigurarMenu()
         {
-            Cliente cliente = new Cliente();
-            cliente.Cedula = "3-1111-2222";
-            cliente.Nombre = "Prueba";
-            cliente.Apellidos = "Uno";
-            cliente.Telefono = "88880000";
-            cliente.Correo = "prueba@correo.com";
-            cliente.PorcentajeDescuento = 5;
+            Label[] opciones = { lblclientes, lblInventarios, lblVentas, lblgeneral, lblseguridad };
+            foreach (Label opcion in opciones)
+            {
+                opcion.Cursor = Cursors.Hand;
+            }
 
-            new ClienteDatos().Insertar(cliente);
-            MessageBox.Show("Cliente guardado.");
+            Load += Form1_Load;
+            lblclientes.Click += lblclientes_Click;
+            lblInventarios.Click += lblinventarios_Click;
+            lblVentas.Click += lblventas_Click;
+            lblgeneral.Click += lblgeneral_Click;
+            lblseguridad.Click += lblseguridad_Click;
         }
 
         private void Form1_Load(object sender, EventArgs e)
         {
+            Usuario usuario = Sesion.UsuarioActual;
+            Text = "Cafetería El Espumoso - " + usuario.NombreCompleto + " (" + usuario.Rol + ")";
 
+            // Control de acceso por rol: solo el administrador entra a Seguridad
+            lblseguridad.Enabled = usuario.EsAdministrador;
         }
 
         private void lblclientes_Click(object sender, EventArgs e)
         {
-            FrmClientes formulario = new FrmClientes();
-            formulario.ShowDialog();
+            AbrirFormulario(new FrmClientes());
         }
 
-        private void lblInventarios_Click(object sender, EventArgs e)
+        private void lblinventarios_Click(object sender, EventArgs e)
         {
-            FrmInventario formulario = new FrmInventario();
-            formulario.ShowDialog();
+            AbrirFormulario(new FrmInventario());
         }
 
-        private void lblVentas_Click(object sender, EventArgs e)
+        private void lblventas_Click(object sender, EventArgs e)
         {
-            FrmVentas formulario = new FrmVentas();
-            formulario.ShowDialog();
+            AbrirFormulario(new FrmVentas());
+        }
+
+        private void lblgeneral_Click(object sender, EventArgs e)
+        {
+            MessageBox.Show("Sistema de la Cafetería El Espumoso\nProyecto final ISB-13 Programación II",
+                "Acerca del sistema", MessageBoxButtons.OK, MessageBoxIcon.Information);
+        }
+
+        private void lblseguridad_Click(object sender, EventArgs e)
+        {
+            DialogResult respuesta = MessageBox.Show("¿Desea cerrar la sesión?",
+                "Cerrar sesión", MessageBoxButtons.YesNo, MessageBoxIcon.Question);
+            if (respuesta == DialogResult.Yes)
+            {
+                Application.Restart();
+            }
+        }
+
+        // Abre un módulo y espera a que se cierre para volver al menú
+        private void AbrirFormulario(Form formulario)
+        {
+            using (formulario)
+            {
+                formulario.ShowDialog(this);
+            }
         }
     }
 }
