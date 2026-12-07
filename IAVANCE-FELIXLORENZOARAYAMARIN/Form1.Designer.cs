@@ -31,7 +31,7 @@
             this.lbltitulo = new System.Windows.Forms.Label();
             this.lblInventarios = new System.Windows.Forms.Label();
             this.lblclientes = new System.Windows.Forms.Label();
-            this.lblventas = new System.Windows.Forms.Label();
+            this.lblVentas = new System.Windows.Forms.Label();
             this.pictureBox1 = new System.Windows.Forms.PictureBox();
             this.lblgeneral = new System.Windows.Forms.Label();
             this.lblseguridad = new System.Windows.Forms.Label();
@@ -71,15 +71,16 @@
             this.lblclientes.Text = "CLIENTES";
             this.lblclientes.Click += new System.EventHandler(this.lblclientes_Click);
             // 
-            // lblventas
+            // lblVentas
             // 
-            this.lblventas.AutoSize = true;
-            this.lblventas.Font = new System.Drawing.Font("Microsoft Sans Serif", 13.8F, ((System.Drawing.FontStyle)((System.Drawing.FontStyle.Bold | System.Drawing.FontStyle.Italic))), System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.lblventas.Location = new System.Drawing.Point(66, 261);
-            this.lblventas.Name = "lblventas";
-            this.lblventas.Size = new System.Drawing.Size(115, 29);
-            this.lblventas.TabIndex = 3;
-            this.lblventas.Text = "VENTAS";
+            this.lblVentas.AutoSize = true;
+            this.lblVentas.Font = new System.Drawing.Font("Microsoft Sans Serif", 13.8F, ((System.Drawing.FontStyle)((System.Drawing.FontStyle.Bold | System.Drawing.FontStyle.Italic))), System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lblVentas.Location = new System.Drawing.Point(66, 261);
+            this.lblVentas.Name = "lblVentas";
+            this.lblVentas.Size = new System.Drawing.Size(115, 29);
+            this.lblVentas.TabIndex = 3;
+            this.lblVentas.Text = "VENTAS";
+            this.lblVentas.Click += new System.EventHandler(this.lblVentas_Click);
             // 
             // pictureBox1
             // 
@@ -123,7 +124,7 @@
             this.Controls.Add(this.lblseguridad);
             this.Controls.Add(this.lblgeneral);
             this.Controls.Add(this.pictureBox1);
-            this.Controls.Add(this.lblventas);
+            this.Controls.Add(this.lblVentas);
             this.Controls.Add(this.lblclientes);
             this.Controls.Add(this.lblInventarios);
             this.Controls.Add(this.lbltitulo);
@@ -141,7 +142,7 @@
         private System.Windows.Forms.Label lbltitulo;
         private System.Windows.Forms.Label lblInventarios;
         private System.Windows.Forms.Label lblclientes;
-        private System.Windows.Forms.Label lblventas;
+        private System.Windows.Forms.Label lblVentas;
         private System.Windows.Forms.PictureBox pictureBox1;
         private System.Windows.Forms.Label lblgeneral;
         private System.Windows.Forms.Label lblseguridad;
