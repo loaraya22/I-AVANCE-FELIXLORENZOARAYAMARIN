@@ -7,10 +7,7 @@ namespace CafeteriaElEspumoso.Datos
 {
     public class VentaDatos
     {
-        /// <summary>
-        /// Guarda la venta, sus detalles y descuenta el stock en una sola transacción:
-        /// si algo falla, no se guarda nada.
-        /// </summary>
+
         public void Registrar(Venta venta)
         {
             using (SqlConnection conexion = ConexionBD.ObtenerConexion())

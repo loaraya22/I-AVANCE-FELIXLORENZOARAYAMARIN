@@ -2,9 +2,7 @@
 
 namespace CafeteriaElEspumoso.Entidades
 {
-    /// <summary>
-    /// Cliente de la cafetería. Hereda los datos personales de Persona.
-    /// </summary>
+
     public class Cliente : Persona
     {
         private decimal porcentajeDescuento;
@@ -26,7 +24,7 @@ namespace CafeteriaElEspumoso.Entidades
             }
         }
 
-        /// <summary>Calcula el monto de descuento que le corresponde sobre un subtotal.</summary>
+        
         public decimal CalcularDescuento(decimal subtotal)
         {
             return Math.Round(subtotal * porcentajeDescuento / 100m, 2, MidpointRounding.AwayFromZero);
@@ -37,7 +35,7 @@ namespace CafeteriaElEspumoso.Entidades
             return base.ObtenerResumen() + " - Descuento: " + porcentajeDescuento + "%";
         }
 
-        // Permite mostrar al cliente directamente en un ComboBox
+       
         public override string ToString()
         {
             return NombreCompleto;

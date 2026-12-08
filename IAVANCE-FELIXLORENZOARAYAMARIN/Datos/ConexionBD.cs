@@ -5,14 +5,12 @@ using System.Diagnostics;
 
 namespace CafeteriaElEspumoso.Datos
 {
-    /// <summary>
-    /// Centraliza la conexión con SQL Server. La cadena de conexión se lee de App.config.
-    /// </summary>
+
     public static class ConexionBD
     {
         private const string NombreCadenaConexion = "CafeteriaDB";
 
-        /// <summary>Crea una conexión nueva (sin abrir). Quien la use debe cerrarla con using.</summary>
+        
         public static SqlConnection ObtenerConexion()
         {
             ConnectionStringSettings configuracion =
@@ -27,10 +25,7 @@ namespace CafeteriaElEspumoso.Datos
             return new SqlConnection(configuracion.ConnectionString);
         }
 
-        /// <summary>
-        /// Intenta abrir la conexión. Devuelve un mensaje comprensible para el usuario;
-        /// el detalle técnico solo se escribe en la ventana de depuración.
-        /// </summary>
+
         public static bool ProbarConexion(out string mensaje)
         {
             try

@@ -5,19 +5,14 @@ using CafeteriaElEspumoso.Entidades;
 
 namespace CafeteriaElEspumoso.Datos
 {
-    /// <summary>
-    /// Acceso a datos de la tabla Usuarios (login y consulta de usuarios).
-    /// El hash de la contraseña lo calcula la clase Seguridad antes de llamar a estos métodos.
-    /// </summary>
+ 
+
     public class UsuarioDatos
     {
         private const string ColumnasSelect =
             "UsuarioID, Cedula, Nombre, Apellidos, Telefono, Correo, NombreUsuario, Clave, Rol, Estado";
 
-        /// <summary>
-        /// Usado por FrmLogin. Recibe la contraseña YA convertida a hash.
-        /// Devuelve el usuario si coinciden usuario y hash y está activo; si no, null.
-        /// </summary>
+     
         public Usuario Autenticar(string nombreUsuario, string claveHash)
         {
             string sql = "SELECT " + ColumnasSelect + " FROM dbo.Usuarios " +
@@ -37,9 +32,7 @@ namespace CafeteriaElEspumoso.Datos
             }
         }
 
-        /// <summary>
-        /// Usado por FrmVentas. Devuelve los usuarios activos ordenados por nombre.
-        /// </summary>
+     
         public List<Usuario> ObtenerActivos()
         {
             string sql = "SELECT " + ColumnasSelect + " FROM dbo.Usuarios " +
@@ -61,7 +54,7 @@ namespace CafeteriaElEspumoso.Datos
             return usuarios;
         }
 
-        /// <summary>Busca un usuario por su nombre de usuario; devuelve null si no existe.</summary>
+        
         public Usuario ObtenerPorNombreUsuario(string nombreUsuario)
         {
             string sql = "SELECT " + ColumnasSelect + " FROM dbo.Usuarios WHERE NombreUsuario = @NombreUsuario";

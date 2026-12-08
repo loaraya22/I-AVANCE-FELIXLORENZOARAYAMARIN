@@ -199,5 +199,53 @@ namespace IAVANCE_FELIXLORENZOARAYAMARIN.Formularios
                 MessageBox.Show(ex.Message, "Aviso", MessageBoxButtons.OK, MessageBoxIcon.Warning);
             }
         }
+        private void dgvClientes_CellClick(object sender, DataGridViewCellEventArgs e)
+        {
+            if (e.RowIndex < 0) return;
+
+            Cliente cliente = (Cliente)dgvClientes.Rows[e.RowIndex].DataBoundItem;
+
+            clienteSeleccionadoID = cliente.ClienteID;
+            txtCedula.Text = cliente.Cedula;
+            txtNombre.Text = cliente.Nombre;
+            txtApellidos.Text = cliente.Apellidos;
+            txtTelefono.Text = cliente.Telefono;
+            txtCorreo.Text = cliente.Correo;
+            nudDescuento.Value = cliente.PorcentajeDescuento;
+        }
+
+        private void btnEliminar_Click(object sender, EventArgs e)
+        {
+            if (clienteSeleccionadoID == 0)
+            {
+                MessageBox.Show("Seleccione un cliente de la tabla.", "Aviso",
+                    MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return;
+            }
+
+            DialogResult respuesta = MessageBox.Show("¿Está seguro de eliminar este cliente?",
+                "Confirmar eliminación", MessageBoxButtons.YesNo, MessageBoxIcon.Question);
+
+            if (respuesta != DialogResult.Yes) return;
+
+            try
+            {
+                new ClienteDatos().Eliminar(clienteSeleccionadoID);
+                MessageBox.Show("Cliente eliminado correctamente.", "Éxito",
+                    MessageBoxButtons.OK, MessageBoxIcon.Information);
+                LimpiarCampos();
+                CargarClientes();
+            }
+            catch (SqlException ex) when (ex.Number == 547)
+            {
+                MessageBox.Show("No se puede eliminar: el cliente tiene ventas asociadas.",
+                    "Error", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+            }
+            catch (SqlException)
+            {
+                MessageBox.Show("Ocurrió un error con la base de datos.", "Error",
+                    MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
+        }
     }
 }

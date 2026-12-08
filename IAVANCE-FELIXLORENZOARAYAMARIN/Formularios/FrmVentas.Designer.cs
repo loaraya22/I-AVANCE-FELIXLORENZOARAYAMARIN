@@ -195,6 +195,8 @@
             // dgvDetalle
             // 
             this.dgvDetalle.AllowUserToAddRows = false;
+            this.dgvDetalle.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
+            | System.Windows.Forms.AnchorStyles.Left)));
             this.dgvDetalle.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
             this.dgvDetalle.Location = new System.Drawing.Point(0, 225);
             this.dgvDetalle.MultiSelect = false;
@@ -249,6 +251,8 @@
             // dgvHistorial
             // 
             this.dgvHistorial.AllowUserToAddRows = false;
+            this.dgvHistorial.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
+            | System.Windows.Forms.AnchorStyles.Right)));
             this.dgvHistorial.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
             this.dgvHistorial.Location = new System.Drawing.Point(635, 225);
             this.dgvHistorial.Name = "dgvHistorial";
@@ -266,6 +270,7 @@
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 16F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
+            this.BackgroundImage = global::IAVANCE_FELIXLORENZOARAYAMARIN.Properties.Resources.download;
             this.ClientSize = new System.Drawing.Size(1409, 450);
             this.Controls.Add(this.dgvHistorial);
             this.Controls.Add(this.lblTotal);
@@ -287,6 +292,7 @@
             this.Controls.Add(this.cboCliente);
             this.Name = "FrmVentas";
             this.Text = "FrmVentas";
+            this.WindowState = System.Windows.Forms.FormWindowState.Maximized;
             this.Load += new System.EventHandler(this.FrmVentas_Load);
             ((System.ComponentModel.ISupportInitialize)(this.nudCantidad)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.dgvDetalle)).EndInit();

@@ -1,19 +1,16 @@
 ﻿namespace CafeteriaElEspumoso.Entidades
 {
-    /// <summary>
-    /// Clase base abstracta con los datos comunes de una persona.
-    /// De ella heredan Cliente y Usuario (herencia).
-    /// </summary>
+ 
     public abstract class Persona
     {
-        // Atributos privados (encapsulamiento)
+     
         private string cedula = string.Empty;
         private string nombre = string.Empty;
         private string apellidos = string.Empty;
         private string telefono = string.Empty;
         private string correo = string.Empty;
 
-        // Propiedades públicas con get y set; el set limpia espacios sobrantes
+     
         public string Cedula
         {
             get { return cedula; }
@@ -44,13 +41,12 @@
             set { correo = LimpiarTexto(value); }
         }
 
-        // Atributo calculado
         public string NombreCompleto
         {
             get { return (Nombre + " " + Apellidos).Trim(); }
         }
 
-        // Método virtual: las clases hijas pueden sobrescribirlo (polimorfismo)
+
         public virtual string ObtenerResumen()
         {
             return NombreCompleto + " (" + Cedula + ")";

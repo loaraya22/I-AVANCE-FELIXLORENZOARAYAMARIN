@@ -4,13 +4,9 @@ using System.Linq;
 
 namespace CafeteriaElEspumoso.Entidades
 {
-    /// <summary>
-    /// Venta con su lista de detalles. Subtotal, descuento, impuesto y total
-    /// son atributos calculados a partir de los detalles y del cliente.
-    /// </summary>
+
     public class Venta
     {
-        // Tasa del impuesto de ventas (IVA)
         public const decimal TasaImpuesto = 0.13m;
 
         private readonly List<DetalleVenta> detalles = new List<DetalleVenta>();
@@ -45,10 +41,7 @@ namespace CafeteriaElEspumoso.Entidades
             get { return Subtotal - Descuento + Impuesto; }
         }
 
-        /// <summary>
-        /// Agrega un producto a la venta. Si ya estaba, suma la cantidad.
-        /// Lanza una excepción con un mensaje claro si los datos no son válidos.
-        /// </summary>
+
         public void AgregarDetalle(Producto producto, int cantidad)
         {
             if (producto == null)
